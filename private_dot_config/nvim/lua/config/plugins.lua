@@ -1,0 +1,34 @@
+-- return {
+--   -- 加载 LazyVim 和其插件
+--   { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+--   { import = "lazyvim.plugins.extras.dap.core" },
+--
+--   -- 添加 nvim-cmp 插件配置
+--   {
+--     "hrsh7th/nvim-cmp",
+--     dependencies = {
+--       "hrsh7th/cmp-nvim-lsp", -- LSP 源
+--       "hrsh7th/cmp-buffer", -- Buffer 补全源
+--       "hrsh7th/cmp-path", -- Path 补全源
+--       "saadparwaiz1/cmp_luasnip", -- Snippet 补全源
+--       "L3MON4D3/LuaSnip", -- Snippet 插件
+--     },
+--     config = function()
+--       local cmp = require("cmp")
+--       cmp.setup({
+--         mapping = {
+--           ["<Tab>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehaviro.Insert }),
+--           ["<S-Tab>"] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehaviro.Insert }),
+--           ["<CR>"] = cmp.mapping.confirm({ select = true }),
+--           ["<C-Space"] = cmp.mapping.complete(),
+--         },
+--         sources = {
+--           { name = "nvim_lsp" },
+--           { name = "buffer" },
+--           { name = "path" },
+--           { name = "vsnip" },
+--         },
+--       })
+--     end,
+--   },
+-- }

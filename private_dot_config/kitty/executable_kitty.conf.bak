@@ -1,0 +1,107 @@
+# BEGIN_KITTY_THEME
+# Tokyo Night Moon
+include current-theme.conf
+# END_KITTY_THEME
+
+# experimental features
+# enable_experimental_gpus true
+
+# 启用 OpenGL 后端（默认已启用）
+enable_opengl yes
+
+# 确保不启用软件渲染
+force_software_rendering no
+
+# 确保启用硬件加速的文本渲染
+enable_swap_buffers yes
+
+# 选择 Kitty 渲染引擎
+# 可以选择 opengl，gles，或 auto
+opengl_backend auto 
+
+# 调整帧率以改善渲染平滑度
+fps 60
+
+# nvim_kitty.lua plugin
+action_alias kitty_scrollback_nvim kitten /home/ice/.local/share/nvim/lazy/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py
+allow_remote_control yes
+listen_on unix:/tmp/kitty
+shell_integration enabled
+map ctrl+shift+k kitty_scrollback_nvim
+
+
+#初始化窗口大小(175, 35)
+initial_window_width 171
+initial_window_height 32
+remember_winow_size yes
+
+#字体
+# font_family        GoMono Nerd Font
+font_family Maple Mono NL NF CN
+# font_size          17.5
+font_size            17
+
+bold_font          auto
+italic_font        auto
+bold_italic_font   auto
+
+font_hinting       full
+font_antialias     yes
+
+# 启用字体ligatures
+enable_ligatures yes
+
+#光标
+cursor_shape underline
+cursor_underline_thickness 3.0
+
+
+# 高亮搜索字符
+highlight_search yes
+
+
+enabled_layouts tall:bias=50;full_size=1;mirrored=false
+
+Switch focus to the neighboring window in the indicated direction
+map ctrl+left neighboring_window left
+map ctrl+right neighboring_window right
+map ctrl+up neighboring_window up
+map ctrl+down neighboring_window down
+
+map ctrl+shift+left swap_with_neighbor left
+map ctrl+shift+right swap_with_neighbor right
+map ctrl+shift+up swap_with_neighbor up
+map ctrl+shift+down swap_with_neighbor down
+
+map ctrl+shift+[ layout_action decrease_num_full_size_windows
+map ctrl+shift+] layout_action increase_num_full_size_windows
+map ctrl+shift+/ layout_action mirror toggle
+map ctrl+shift+y layout_action mirror true
+map ctrl+shift+h layout_action mirror false
+# map ctrl+n layout_action mirror false
+map ctrl+. layout_action bias 50 62 70
+map ctrl+, layout_action bias 62
+
+map ctrl+n next_tab
+map ctrl+p previous_tab
+
+# #水平方向上分割窗口
+# map ctrl+h launch --location=hsplit
+
+# #竖直方向上分割
+# map ctrl+r launch --location=vsplit
+
+#关闭分割窗口
+map ctrl+q close_window
+
+
+#背景透明度
+background_opacity 0.70
+
+#背景图
+#background_image /home/ice/Pictures/LinuxPictures/ArchlinuxAnime.png
+# background_image /home/ice/Pictures/suki/02.png
+# background_image /home/ice/Pictures/suki/camera_resized_gray.png
+background_image /home/ice/Pictures/suki/blue_eye.png
+background_image_fit cover  # 或者使用 cover 来适应终端大小
+

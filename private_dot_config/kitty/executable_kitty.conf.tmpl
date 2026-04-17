@@ -1,0 +1,70 @@
+# BEGIN_KITTY_THEME
+# Tokyo Night
+include current-theme.conf
+# END_KITTY_THEME
+
+# --- 性能设置 ---
+input_delay 0
+repaint_delay 10
+fps 60
+
+# --- 跨平台差异化设置 ---
+{{- if eq .chezmoi.os "darwin" }}
+# 仅在 macOS 生效
+macos_option_as_alt yes
+macos_titlebar_color background
+font_size 17.0
+{{- else }}
+# 仅在 Linux (Arch) 生效
+# Linux 下通常不需要 option 映射，且字体渲染尺寸不同
+font_size 13.0
+# 如果 Linux 想开透明度而不是背景图
+background_opacity 0.85
+{{- end }}
+
+# --- 字体设置 ---
+font_family Maple Mono NL NF CN
+bold_font          auto
+italic_font        auto
+bold_italic_font   auto
+font_hinting       full
+font_antialias     yes
+enable_ligatures   yes
+
+# --- 背景图处理 ---
+# 使用 .chezmoi.homeDir 变量自动适配 /home/ice 或 /Users/ice
+background_image {{ .chezmoi.homeDir }}/Pictures/suki/wallhaven-j31mm5_1920x1080.png
+background_image_fit cover
+background_image_layout cscaled
+
+# --- 插件与远程控制 ---
+# 注意：macOS 和 Linux 的 nvim 插件路径通常一致，但建议检查
+action_alias kitty_scrollback_nvim kitten {{ .chezmoi.homeDir }}/.local/share/nvim/lazy/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py
+allow_remote_control yes
+listen_on unix:/tmp/kitty
+shell_integration enabled
+map ctrl+shift+k kitty_scrollback_nvim
+
+# --- 窗口与光标 ---
+initial_window_width 171
+initial_window_height 32
+remember_window_size yes
+cursor_shape underline
+cursor_underline_thickness 3.0
+highlight_search yes
+enabled_layouts tall:bias=50;full_size=1;mirrored=false
+
+# --- 快捷键映射 (通用) ---
+map ctrl+left neighboring_window left
+map ctrl+right neighboring_window right
+map ctrl+up neighboring_window up
+map ctrl+down neighboring_window down
+
+map ctrl+shift+left swap_with_neighbor left
+map ctrl+shift+right swap_with_neighbor right
+map ctrl+shift+up swap_with_neighbor up
+map ctrl+shift+down swap_with_neighbor down
+
+map ctrl+q close_window
+map ctrl+n next_tab
+map ctrl+p previous_tab

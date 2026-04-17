@@ -1,0 +1,30 @@
+backtraces_path = "/path/to/neovide_backtraces.log" # see below for the default platform specific location
+fork = false
+frame = "full"
+idle = true
+maximized = false
+mouse-cursor-icon = "arrow"
+neovim-bin = "/usr/bin/nvim" # in reality found dynamically on $PATH if unset
+no-multigrid = false
+srgb = false # platform-specific: false (Linux/macOS) or true (Windows)
+tabs = true
+title-hidden = false
+vsync = true
+pause = false
+wsl = false
+
+[font]
+normal = ["Maple Mono NL NF CN"]
+size = 18                   # 整数，避免浮点数渲染偏差
+
+
+[box-drawing]
+# "font-glyph", "native" or "selected-native"
+mode = "font-glyph"
+
+# 可选的背景透明度（如果你不透明就注释掉）
+# opacity = 0.92
+
+# 启用模糊
+blur = true
+

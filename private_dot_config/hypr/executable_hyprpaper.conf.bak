@@ -1,0 +1,8 @@
+# wallpaper
+# preload = $HOME/Pictures/suki/JustBecause_bd_2.png
+# wallpaper = HDMI-A-1,$HOME/Pictures/suki/JustBecause_bd_2.png
+preload = $HOME/Pictures/suki/eru_4x.png
+wallpaper = HDMI-A-1,$HOME/Pictures/suki/eru_4x.png
+# preload = $HOME/Pictures/suki/kumiko_asuka_1440.png
+# wallpaper = HDMI-A-1,$HOME/Pictures/suki/kumiko_asuka_1440.png
+splash = false

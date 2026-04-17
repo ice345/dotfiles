@@ -1,0 +1,144 @@
+/* ----------- 💫 https://github.com/JaKooLit 💫 -------- */
+/* swaync colors - wallust from waybar.css */
+/* ---- Rosé Pine Moon swaync theme ---- */
+
+@import url("rose-pine-moon.css");  /* 你可以把上面色表单独存在这里 */
+
+@define-color noti-bg           @base;
+@define-color noti-bg-alt       @surface;
+@define-color noti-border-color @highlight;
+@define-color noti-bg-hover     @foam;
+@define-color text-color        @text;
+
+/* ---- Widgets ---- */
+
+.widget-title>button:hover {
+    background: @text-color;
+    color: @love;
+}
+
+.widget-dnd {
+    background: @noti-bg-alt;
+    padding: 3px 6px;
+    margin: 5px;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: @noti-border-color;
+}
+
+.widget-dnd>switch {
+    border-radius: 10px;
+    border: 1px solid @pine;
+    background: @noti-border-color;
+}
+
+.widget-dnd>switch:checked {
+    background: @love;
+    border: 1px solid @love;
+}
+
+.widget-dnd>switch slider,
+.widget-dnd>switch:checked slider {
+    background: @noti-bg;
+    border-radius: 10px;
+}
+
+.widget-label {
+    margin: 5px;
+}
+
+.widget-label>label {
+    font-size: 1rem;
+    color: @text-color;
+}
+
+.widget-mpris {
+    color: @text-color;
+    background: @noti-bg;
+    padding: 3px 6px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.widget-mpris > box > button {
+    border-radius: 10px;
+}
+
+.widget-mpris-player {
+    padding: 3px 6px;
+    margin: 5px;
+}
+
+.widget-mpris-title {
+    font-weight: 100;
+    font-size: 1rem;
+}
+
+.widget-mpris-subtitle {
+    font-size: 0.75rem;
+}
+
+.widget-buttons-grid {
+    font-size: large;
+    color: @noti-border-color;
+    padding: 2px;
+    margin: 5px;
+    border-radius: 10px;
+    background: @noti-bg-alt;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button {
+    margin: 1px;
+    background: @noti-bg;
+    border-radius: 10px;
+    color: @text-color;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+    background: @text-color;
+    color: @noti-bg-hover;
+}
+
+.widget-menubar>box>.menu-button-bar>button,
+.topbar-buttons>button {
+    border: none;
+    background: transparent;
+}
+
+.widget-volume,
+.widget-backlight {
+    background: @noti-bg-alt;
+    padding: 2px;
+    margin: 10px 10px 5px 10px;
+    border-radius: 10px;
+    font-size: x-large;
+    color: @text-color;
+}
+
+.widget-volume>box>button {
+    background: @noti-border-color;
+    border: none;
+}
+
+.per-app-volume {
+    background-color: @noti-bg;
+    padding: 4px 8px 8px;
+    margin: 0 8px 8px;
+    border-radius: 10px;
+    color: @text-color;
+}
+
+/* Notifications */
+
+.low,
+.normal {
+    background: @surface;
+    padding: 0px;
+    border-radius: 10px;
+}
+
+.critical {
+    background: @love;
+    padding: 0px;
+    border-radius: 10px;
+}

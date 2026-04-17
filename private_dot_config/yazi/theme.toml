@@ -1,0 +1,4 @@
+[flavor]
+use = "catppuccin-latte"
+light = "catppuccin-latte"
+# dark = "catppuccin-latte"

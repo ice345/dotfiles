@@ -1,0 +1,24 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */  
+ /* wallust template - colors-waybar */
+
+ @define-color foreground #F8FCEE;
+ @define-color background #242323;
+ @define-color background-alt rgba(36,35,35,0.25);
+ @define-color cursor #BBBBB3;
+ 
+ @define-color color0 #4A4949;
+ @define-color color1 #4B4B43;
+ @define-color color2 #5F5C5A;
+ @define-color color3 #707363;
+ @define-color color4 #669795;
+ @define-color color5 #A6AE93;
+ @define-color color6 #AFB89B;
+ @define-color color7 #ECF2DE;
+ @define-color color8 #A5A99C;
+ @define-color color9 #646459;
+ @define-color color10 #7E7A78;
+ @define-color color11 #959984;
+ @define-color color12 #88C9C6;
+ @define-color color13 #DEE8C4;
+ @define-color color14 #EAF5CF;
+ @define-color color15 #ECF2DE; 
