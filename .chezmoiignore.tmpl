@@ -1,3 +1,5 @@
+README.md
+
 {{ if ne .chezmoi.os "linux" }}
 .config/hypr/**
 .config/waybar/**
@@ -5,4 +7,10 @@
 .config/nwg-displays/**
 .config/rofi/**
 .config/wlogout/**
+.config/cava/**
+.config/swappy/**
+.config/wallust/**
 {{ end }}
+
+# These directories can contain login tokens or other machine credentials.
+.config/github-copilot/**
