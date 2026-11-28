@@ -2,6 +2,8 @@
 
 这个仓库使用 [chezmoi](https://www.chezmoi.io/) 管理 Linux 和 macOS 的个人配置。命令行配置在 `~/.config`，macOS 应用的偏好在 `macos/`。
 
+日常怎么改、怎么分发到别的机器，见 [使用说明.md](使用说明.md)。
+
 ## 仓库结构
 
 ```text
@@ -29,7 +31,7 @@ macos/                    # macOS 应用偏好；不会复制到家目录
 - `symlink_` 表示目标是符号链接；
 - `.tmpl` 表示按模板渲染。
 
-因此这里不能简单地把 `btop`、`nvim` 等直接放到仓库根目录，否则它们会被映射到 `~/btop`、`~/nvim`，而不是 `~/.config/btop`、`~/.config/nvim`。现在的结构已经是同步 `~/.config` 的正确、清晰结构；README 和 Git 文件会被 `.chezmoiignore.tmpl` 排除，不会安装到家目录。
+因此这里不能简单地把 `btop`、`nvim` 等直接放到仓库根目录，否则它们会被映射到 `~/btop`、`~/nvim`，而不是 `~/.config/btop`、`~/.config/nvim`。现在的结构已经是同步 `~/.config` 的正确、清晰结构；`README.md`、`使用说明.md` 和 Git 文件会被 `.chezmoiignore.tmpl` 排除，不会安装到家目录。
 
 ## 哪些配置值得同步
 
