@@ -1,10 +1,9 @@
--- ~/.config/nvim/lua/plugins/outline.lua
 return {
   {
     "hedyhli/outline.nvim",
     cmd = { "Outline", "OutlineOpen" },
     keys = {
-      { "<leader>me", "<cmd>Outline<CR>", desc = "Outline (TOC/Code)" },
+      { "<leader>mO", "<cmd>Outline<cr>", desc = "Document outline" },
     },
     opts = {
       outline_window = {

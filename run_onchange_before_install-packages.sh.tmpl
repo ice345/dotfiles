@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+
+{{ if eq .chezmoi.os "darwin" -}}
+if ! command -v brew >/dev/null 2>&1; then
+  echo "brew is not installed; package install stopped" >&2
+  exit 1
+fi
+
+brewfile="{{ .chezmoi.sourceDir }}/Brewfile"
+# This machine may already have DeepSeek Harness.app outside Homebrew.
+# brew bundle refuses to replace an existing app, so skip that one cask here.
+if [ -d "/Applications/DeepSeek Harness.app" ] && ! brew list --cask deepseek-harness >/dev/null 2>&1; then
+  filtered="$(mktemp)"
+  grep -v '^cask "deepseek-harness"$' "$brewfile" > "$filtered"
+  brew bundle --file="$filtered" --no-upgrade
+  rm -f "$filtered"
+else
+  brew bundle --file="$brewfile" --no-upgrade
+fi
+{{ else if eq .chezmoi.os "linux" -}}
+if ! command -v pacman >/dev/null 2>&1; then
+  echo "pacman is not installed; this package script only supports Arch" >&2
+  exit 1
+fi
+
+# gh is github-cli, sevenzip is 7zip, and kitty is a cask on macOS.
+packages="bat btop dust eza fastfetch fd fzf github-cli jq kitty lazygit neovim ouch ripgrep 7zip starship stylua tealdeer thefuck tmux tokei tree typst uv wget yazi zoxide"
+present=""
+skipped=""
+for package in $packages; do
+  if pacman -Si "$package" >/dev/null 2>&1; then
+    present="$present $package"
+  else
+    skipped="$skipped $package"
+  fi
+done
+if [ -n "$skipped" ]; then
+  echo "skipping packages that are not in the Arch repos:$skipped" >&2
+fi
+if [ -n "$present" ]; then
+  # shellcheck disable=SC2086
+  sudo pacman -S --needed --noconfirm $present
+fi
+{{ end -}}

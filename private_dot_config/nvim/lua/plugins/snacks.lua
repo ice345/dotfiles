@@ -3,9 +3,12 @@ return {
     "folke/snacks.nvim",
     event = "VeryLazy",
     opts = {
+      bigfile = { enabled = true },
       -- dashboard = {
       --   enabled = false,
       -- },
+      input = { enabled = true },
+      quickfile = { enabled = true },
       image = {
         enabled = true,
 
@@ -88,7 +91,10 @@ return {
         },
 
         math = {
-          enabled = true,
+          -- LaTeX/typst 公式渲染交给 math-conceal.nvim（Conceal 文本，不需要
+          -- tectonic/latex 编译）。snacks 的图片式公式渲染会抢占同一批
+          -- `$...$` / ```math 区域并依赖外部工具链，这里关掉。
+          enabled = false,
           latex = {
             font_size = "Large",
             packages = { "amsmath", "amssymb", "amsfonts", "amsscd", "mathtools" },
@@ -106,48 +112,5 @@ return {
         },
       },
     },
-    -- config = function()
-    --   local Snacks = require("snacks")
-    --   local copilot_exists = pcall(require, "copilot")
-    --
-    --   if copilot_exists then
-    --     vim.defer_fn(function()
-    --       local ok, err = pcall(function()
-    --         Snacks.toggle({
-    --           name = "Copilot Completion",
-    --           color = {
-    --             enabled = "azure",
-    --             disabled = "orange",
-    --           },
-    --           get = function()
-    --             local status_ok, is_disabled = pcall(function()
-    --               return require("copilot.client").is_disabled()
-    --             end)
-    --             if status_ok then
-    --               return not is_disabled
-    --             else
-    --               return false
-    --             end
-    --           end,
-    --           set = function(state)
-    --             if state then
-    --               pcall(function()
-    --                 require("copilot.command").enable()
-    --               end)
-    --             else
-    --               pcall(function()
-    --                 require("copilot.command").disable()
-    --               end)
-    --             end
-    --           end,
-    --         }):map("<leader>at")
-    --       end)
-    --       if not ok then
-    --         vim.notify("Snacks Copilot toggle setup failed: " .. err, vim.log.levels.ERROR)
-    --       end
-    --     end, 100)
-    --   end
-    --   -- 这里可以继续添加其他的 Snacks toggle
-    -- end,
   },
 }

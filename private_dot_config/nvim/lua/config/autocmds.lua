@@ -26,3 +26,27 @@ end
 
 -- 各语言设置
 set_autoformat({ "c" }, false)
+
+-- macism change keyboard
+if vim.fn.executable("macism") == 1 then
+  local function get_im()
+    return vim.fn.system("macism"):gsub("%s+", "")
+  end
+
+  vim.g.prev_im = nil
+
+  vim.api.nvim_create_autocmd("InsertLeave", {
+    callback = function()
+      vim.g.prev_im = get_im()
+      vim.system({ "macism", "com.apple.keylayout.ABC" })
+    end,
+  })
+
+  vim.api.nvim_create_autocmd("InsertEnter", {
+    callback = function()
+      if vim.g.prev_im then
+        vim.system({ "macism", vim.g.prev_im })
+      end
+    end,
+  })
+end

@@ -1,7 +1,7 @@
 return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    ft = { "markdown" },
+    ft = { "markdown", "codecompanion" },
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
       "nvim-mini/mini.nvim",
@@ -37,9 +37,54 @@ return {
           ["GITREBASEEDITMSG"] = "markdown",
         },
       })
+
       require("render-markdown").setup({
         enabled = true,
         preset = "lazy",
+
+        win_options = {
+          -- 必须与 math-conceal 的 opt.conceallevel / opt.concealcursor 一致：
+          -- 两边都在写窗口选项，谁后写谁生效，不一致会让光标行走廊暴露源码。
+          conceallevel = {
+            default = vim.o.conceallevel,
+            rendered = 2,
+          },
+          concealcursor = {
+            default = vim.o.concealcursor,
+            rendered = "n",
+          },
+          wrap = {
+            default = true,
+            rendered = true,
+          },
+          linebreak = {
+            default = true,
+            rendered = true,
+          },
+          breakindent = {
+            default = true,
+            rendered = true,
+          },
+        },
+
+        -- Keep the chat buffer readable without changing normal Markdown's
+        -- CJK-friendly wrapping rules.
+        overrides = {
+          filetype = {
+            codecompanion = {
+              win_options = {
+                wrap = {
+                  default = true,
+                  rendered = true,
+                },
+                linebreak = {
+                  default = true,
+                  rendered = true,
+                },
+              },
+            },
+          },
+        },
 
         heading = {
           enabled = true,
@@ -158,8 +203,8 @@ return {
         },
 
         pipe_table = {
-          -- Turn on / off pipe table rendering.
-          enabled = true,
+          -- Pipe tables are rendered by local markdown-table-wrap.nvim instead.
+          enabled = false,
           -- Additional modes to render pipe tables.
           render_modes = false,
           -- Pre configured settings largely for setting table border easier.

@@ -9,10 +9,15 @@ private_dot_config/       # 目标路径：~/.config
 ├── btop/                 # Linux/macOS 都适合共享
 ├── kitty/                # 通过 kitty.conf.tmpl 区分系统
 ├── nvim/                 # Neovim 配置
-├── starship.toml         # Starship 配置
-├── yazi/                 # Yazi 配置，已包含 macOS/Linux opener
+├── starship.toml.tmpl    # Starship，IP 段按系统分开
+├── yazi/                 # Yazi 26 的个人覆盖层，插件由 ya pkg 安装
+├── dust/                 # dust 的 reverse = true
 ├── hypr/ waybar/ ...      # Linux/Hyprland 专用
 └── ...
+dot_zshrc.tmpl            # shell，Homebrew 和 OrbStack 只在 macOS
+dot_gitconfig.tmpl        # Git 用户、代理和 gh credential helper
+private_dot_dsh/          # DeepSeek Harness 的界面偏好，不含凭据
+Brewfile                  # macOS 包；chezmoi 不会把它复制到家目录
 ```
 
 `private_dot_config` 看起来像一层包裹，但它正是 chezmoi 的路径编码：
@@ -29,17 +34,23 @@ private_dot_config/       # 目标路径：~/.config
 
 ### 建议共享
 
-`btop`、`kitty`、`nvim`、`starship.toml`、`yazi`：这些配置主要是个人偏好，且可以在两个系统间复用。路径相关内容应写成模板，使用 `.chezmoi.homeDir`，不要写死 `/home/ice` 或 `/Users/ice`。
+`btop`、`kitty`、`nvim`、`starship.toml`、`yazi`、`dust`、`zsh`、`git`：这些配置以这台 Mac 的现用文件为共用版本。路径相关内容写成模板，使用 `.chezmoi.homeDir`，不要写死 `/home/ice` 或 `/Users/ice`。Yazi 只保留个人覆盖，打开文件沿用 26.9 的内置规则：Linux 用 `xdg-open`，macOS 用 `open`。
 
 ### 按系统同步
 
 Linux/Hyprland 专用：`hypr`、`waybar`、`swaync`、`nwg-displays`、`rofi`、`wlogout`、`swappy`、`wallust`，以及当前 Linux 版的 `cava`。非 Linux 上会被忽略。
 
-macOS 专用：你列出的 `sketchybar`、`raycast` 可以在确认内容后单独加入；它们通常包含 macOS 路径、插件状态或应用偏好，不建议把整个目录盲目加入。
+macOS 专用：`Brewfile` 里的 cask，包括 Kitty、Tinycast、DeepSeek Harness、OrbStack、Zen。`g s` 进入 OrbStack 的 Yazi 键只在 macOS 生效。DeepSeek Harness 只同步 `profiles/desktop` 的界面和模型偏好；凭据、会话和缓存不进仓库。
 
 不建议同步：`github-copilot`，它可能包含登录凭据或 token，仓库已明确忽略；同理，不要加入 `~/.config/gh/hosts.yml`、SSH 私钥、云服务凭据和缓存目录。
 
-`dust`、`thefuck`、`fastfetch`、`lazygit`、`neovide` 是否加入取决于你是否真正改过配置。没有个人定制时，保留程序默认值通常更简单。
+`dust` 已加入，内容是 `reverse = true`。`fastfetch`、`lazygit`、`neovide` 仍留给 Arch 上已有的配置；这台 Mac 的 fastfetch 别名指向 Homebrew 自带 preset。
+
+## 包
+
+`Brewfile` 是 macOS 的安装清单。`run_onchange_before_install-packages.sh.tmpl` 在 Darwin 上执行 `brew bundle --no-upgrade`，缺的才装，不卸载已有的包。Arch 上同一批命令行工具走 `sudo pacman -S --needed`；`gh` 对应 `github-cli`，`sevenzip` 对应 `7zip`，另外补上 `kitty`。cask 不会装到 Arch。
+
+Yazi 的 `eza-preview`、`smart-enter`、`ouch` 和两个 Catppuccin flavor 随仓库分发。`ya pkg install` 在 macOS 上会因为 `yazi-rs/plugins` 里的符号链接路径过长而失败，所以安装脚本只检查这些文件在不在。改 `package.toml` 之后，在 Linux 上运行 `ya pkg install`，再把新的插件目录拷回仓库。Linux 上还需要 `eza` 和 `ouch`，这两项已经在包清单里。
 
 ## 第一次使用
 

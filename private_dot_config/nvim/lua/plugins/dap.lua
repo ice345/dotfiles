@@ -32,28 +32,6 @@ return {
         },
       }
 
-      -- 在调试开始时彻底禁用 focus.nvim
-      dap.listeners.after.event_initialized["disable_focus"] = function()
-        pcall(function()
-          vim.cmd("FocusDisable") -- 设置 g:focus_disable = true
-          vim.api.nvim_del_augroup_by_name("focus") -- 真正清除自动行为
-        end)
-      end
-
-      -- 调试结束后重新启用 focus.nvim（使用 lazy.nvim 重新加载也可以）
-      dap.listeners.before.event_terminated["enable_focus"] = function()
-        pcall(function()
-          require("focus").setup() -- 重新注册 autocmd
-          vim.cmd("FocusEnable")
-        end)
-      end
-      dap.listeners.before.event_exited["enable_focus"] = function()
-        pcall(function()
-          require("focus").setup()
-          vim.cmd("FocusEnable")
-        end)
-      end
-
       -- 快捷键绑定
       local map = vim.keymap.set
       map("n", "<F5>", function()

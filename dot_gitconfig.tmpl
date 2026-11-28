@@ -1,0 +1,16 @@
+[user]
+	name = ice345
+	email = nni461904@gmail.com
+[http]
+	proxy = http://127.0.0.1:7890
+	postBuffer = 524288000
+[https]
+	proxy = http://127.0.0.1:7890
+[init]
+	defaultBranch = master
+[credential "https://github.com"]
+	helper = 
+	helper = !{{ if eq .chezmoi.os "darwin" }}{{ output "brew" "--prefix" | trim }}/bin/gh{{ else }}gh{{ end }} auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !{{ if eq .chezmoi.os "darwin" }}{{ output "brew" "--prefix" | trim }}/bin/gh{{ else }}gh{{ end }} auth git-credential

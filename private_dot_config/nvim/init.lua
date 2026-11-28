@@ -1,10 +1,36 @@
--- bootstrap lazy.nvim, LazyVim and your plugins
-require("config.lazy")
 require("config.neovide")
 vim.opt.termguicolors = true
 vim.env.TERM = "xterm-kitty"
 vim.env.COLORTERM = "truecolor"
-vim.o.clipboard = "unnamedplus" -- Use system clipboard
+
+-- 全局
+vim.opt.clipboard = ""
+
+-- Clipboard defaults, while preserving explicit registers such as "a and "_.
+-- Expression mappings retain Vim's count/operator-pending behavior.
+for _, key in ipairs({ "y", "p", "P", "x", "d", "c" }) do
+  local operator = key
+  vim.keymap.set({ "n", "x" }, operator, function()
+    if vim.v.register ~= '"' then
+      return operator
+    end
+    local register = (operator == "d" or operator == "c") and "_" or "+"
+    return '"' .. register .. operator
+  end, { expr = true, remap = false, desc = "Register-aware " .. operator })
+end
+
+-- Native unnamed yanks (including Reader cell operators) also reach the system
+-- clipboard. Named and black-hole registers must never be copied over it.
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("UserYankClipboard", { clear = true }),
+  callback = function()
+    local event = vim.v.event
+    if event.operator == "y" and (event.regname == "" or event.regname == '"') then
+      pcall(vim.fn.setreg, "+", event.regcontents, event.regtype)
+    end
+  end,
+})
+
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { noremap = true })
 -- vim.g.mapleader = ","
 vim.opt.exrc = true -- Enable per-directory .nvimrc/.vimrc/.nvim.lua files

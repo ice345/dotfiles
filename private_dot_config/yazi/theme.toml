@@ -1,4 +1,13 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
 [flavor]
-use = "catppuccin-latte"
-light = "catppuccin-latte"
-# dark = "catppuccin-latte"
+dark = "catppuccin-mocha"
+# Deliberately unset: Kitty currently uses a dark Tokyo Night wallpaper and
+# Catppuccin Latte assumes a light terminal background.
+
+# v26.8.15 renamed the Help palette fields to chord/action and removed footer.
+# Keep this small override so older package copies cannot mask the new palette.
+[help]
+chord = { bold = true }
+action = {}
+hovered = { reversed = true, bold = true }

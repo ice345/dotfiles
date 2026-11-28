@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+# package.toml hash: {{ include "private_dot_config/yazi/package.toml" | sha256sum }}
+
+# Plugin and flavor files are committed in this repo. `ya pkg install` is not
+# run here: on macOS it fails while checking out yazi-rs/plugins
+# ("File name too long" on a Git symlink) and it also rewrites file modes
+# after chezmoi has applied them. After editing package.toml, run
+# `ya pkg install` on Linux, then copy the updated plugin directories back.
+
+missing=0
+for plugin in eza-preview smart-enter ouch; do
+  if [ ! -f "$HOME/.config/yazi/plugins/${plugin}.yazi/main.lua" ]; then
+    echo "missing plugin: $plugin" >&2
+    missing=1
+  fi
+done
+for flavor in catppuccin-latte catppuccin-mocha; do
+  if [ ! -f "$HOME/.config/yazi/flavors/${flavor}.yazi/flavor.toml" ]; then
+    echo "missing flavor: $flavor" >&2
+    missing=1
+  fi
+done
+exit "$missing"

@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+# Yazi 26.8.15 VFS configuration.
+# The OrbStack SSH include defines the same endpoint; no secret or key path is
+# stored here, so authentication remains with SSH_AUTH_SOCK / the SSH agent.
+
+[sftp.orb]
+host = "127.0.0.1"
+user = "default"
+port = 32222
+{{ end -}}
