@@ -1,0 +1,149 @@
+#!/bin/sh
+set -eu
+# com.abueammar.tinycast {{ include "macos/preferences/com.abueammar.tinycast.plist" | sha256sum }}
+# com.Ebullioscopic.Atoll {{ include "macos/preferences/com.Ebullioscopic.Atoll.plist" | sha256sum }}
+# com.colliderli.iina {{ include "macos/preferences/com.colliderli.iina.plist" | sha256sum }}
+# com.trongduong.snapzy {{ include "macos/preferences/com.trongduong.snapzy.plist" | sha256sum }}
+# jp.sone.BLEUnlock {{ include "macos/preferences/jp.sone.BLEUnlock.plist" | sha256sum }}
+# org.m0k.transmission {{ include "macos/preferences/org.m0k.transmission.plist" | sha256sum }}
+# org.localsend.localsendApp {{ include "macos/preferences/org.localsend.localsendApp.plist" | sha256sum }}
+# rime default.custom.yaml {{ include "macos/rime/default.custom.yaml" | sha256sum }}
+# rime rome.custom.yaml {{ include "macos/rime/rome.custom.yaml" | sha256sum }}
+# rime squirrel.custom.yaml {{ include "macos/rime/squirrel.custom.yaml" | sha256sum }}
+
+{{ if ne .chezmoi.os "darwin" -}}
+exit 0
+{{ end -}}
+
+# Merge the preference plists into the current user defaults, then copy the
+# Rime custom files. Existing keys that are not in the plist (clipboard
+# history, window positions, device ids) are left in place.
+source_dir={{ .chezmoi.sourceDir | quote }}
+CHEZMOI_SOURCE_DIR=$source_dir /usr/bin/python3 - << 'PY'
+import os
+import plistlib
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+source = Path(os.environ["CHEZMOI_SOURCE_DIR"])
+home = Path.home()
+dry_run = os.environ.get("DRY_RUN") == "1"
+pref_dir = source / "macos" / "preferences"
+rime_dir = source / "macos" / "rime"
+
+BLOB_FORBIDDEN = (
+    b"PRIVATE KEY",
+    b"BEGIN CERTIFICATE",
+    b"ghp_",
+    b"github_pat_",
+    b"apiKey",
+    b"api_key",
+    b"access_token",
+    b"refresh_token",
+)
+KEY_FORBIDDEN = ("token", "password", "secret", "credential", "bookmark", "privatekey")
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def expand(value):
+    if isinstance(value, str):
+        if value.startswith("__HOME__"):
+            return str(home) + value[len("__HOME__") :]
+        return value
+    if isinstance(value, list):
+        return [expand(item) for item in value]
+    if isinstance(value, dict):
+        return {key: expand(item) for key, item in value.items()}
+    return value
+
+
+def export_domain(domain):
+    proc = subprocess.run(
+        ["defaults", "export", domain, "-"],
+        capture_output=True,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return {}
+    data = plistlib.loads(proc.stdout)
+    if not isinstance(data, dict):
+        fail(f"{domain} preferences are not a dictionary")
+    return data
+
+
+def import_domain(domain, data):
+    handle = tempfile.NamedTemporaryFile(suffix=".plist", delete=False)
+    try:
+        plistlib.dump(data, handle, fmt=plistlib.FMT_XML)
+        handle.close()
+        subprocess.run(["defaults", "import", domain, handle.name], check=True)
+    finally:
+        Path(handle.name).unlink(missing_ok=True)
+
+
+def load_desired(path):
+    blob = path.read_bytes()
+    lowered = blob.lower()
+    for bad in BLOB_FORBIDDEN:
+        if bad.lower() in lowered:
+            fail(f"refusing to import {path.name}: secret-like content")
+    data = plistlib.loads(blob)
+    if not isinstance(data, dict):
+        fail(f"{path.name} is not a dictionary")
+    for key in data:
+        if any(bad in key.lower() for bad in KEY_FORBIDDEN):
+            fail(f"refusing to import {path.name}: key {key}")
+    return expand(data)
+
+
+changed = False
+for path in sorted(pref_dir.glob("*.plist")):
+    domain = path.stem
+    desired = load_desired(path)
+    current = export_domain(domain)
+    merged = dict(current)
+    dirty = []
+    for key, value in desired.items():
+        if current.get(key) != value:
+            merged[key] = value
+            dirty.append(key)
+    if not dirty:
+        continue
+    changed = True
+    print(f"{domain}: update {', '.join(dirty)}")
+    if dry_run:
+        continue
+    import_domain(domain, merged)
+    checked = export_domain(domain)
+    for key in ("ClipboardHistory", "ClipboardPinnedItems"):
+        if key in current and key not in checked:
+            import_domain(domain, current)
+            fail(f"{domain}: import dropped {key}; restored the previous preferences")
+    for key, value in desired.items():
+        if checked.get(key) != value:
+            import_domain(domain, current)
+            fail(f"{domain}: {key} did not apply; restored the previous preferences")
+
+if rime_dir.is_dir():
+    target = home / "Library" / "Rime"
+    if not dry_run:
+        target.mkdir(parents=True, exist_ok=True)
+    for path in sorted(rime_dir.glob("*.yaml")):
+        dest = target / path.name
+        data = path.read_bytes()
+        if dest.is_file() and dest.read_bytes() == data:
+            continue
+        changed = True
+        print(f"rime: update {path.name}")
+        if not dry_run:
+            dest.write_bytes(data)
+            dest.chmod(0o644)
+
+if not changed:
+    print("macOS app preferences already match")
+PY

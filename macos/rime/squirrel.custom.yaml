@@ -1,0 +1,29 @@
+patch:
+  # 切换简繁、中英、标点时弹出状态提示（弥补菜单栏图标不区分简繁）
+  show_notifications_when: always
+
+  # 原生语义配色，自动跟随 macOS 深色/浅色模式
+  "style/color_scheme": native
+  "style/color_scheme_dark": native
+
+  # 横排候选框（Squirrel 1.0+ 专用写法）
+  "style/candidate_list_layout": linear
+  "style/text_orientation": horizontal
+  "style/inline_preedit": true
+
+  # 苹方字体 + 原生序号大小层级 + 去掉序号后的小圆点
+  "style/font_face": "PingFang SC"
+  "style/font_point": 16
+  "style/label_font_face": "PingFang SC"
+  "style/label_font_point": 13
+  "style/candidate_format": "[label] [candidate] [comment]"
+
+  # 毛玻璃、圆角与间距微调
+  "style/translucency": true
+  "style/corner_radius": 10
+  "style/hilited_corner_radius": 7
+  "style/border_height": 2
+  "style/border_width": 4
+  "style/line_spacing": 6
+  "style/spacing": 8
+  "style/shadow_size": 0

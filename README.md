@@ -1,6 +1,6 @@
 # chezmoi dotfiles
 
-这个仓库使用 [chezmoi](https://www.chezmoi.io/) 管理 Linux 和 macOS 的个人配置，当前主要同步 `~/.config`。
+这个仓库使用 [chezmoi](https://www.chezmoi.io/) 管理 Linux 和 macOS 的个人配置。命令行配置在 `~/.config`，macOS 应用的偏好在 `macos/`。
 
 ## 仓库结构
 
@@ -18,6 +18,7 @@ dot_zshrc.tmpl            # shell，Homebrew 和 OrbStack 只在 macOS
 dot_gitconfig.tmpl        # Git 用户、代理和 gh credential helper
 private_dot_dsh/          # DeepSeek Harness 的界面偏好，不含凭据
 Brewfile                  # macOS 包；chezmoi 不会把它复制到家目录
+macos/                    # macOS 应用偏好；不会复制到家目录
 ```
 
 `private_dot_config` 看起来像一层包裹，但它正是 chezmoi 的路径编码：
@@ -40,7 +41,9 @@ Brewfile                  # macOS 包；chezmoi 不会把它复制到家目录
 
 Linux/Hyprland 专用：`hypr`、`waybar`、`swaync`、`nwg-displays`、`rofi`、`wlogout`、`swappy`、`wallust`，以及当前 Linux 版的 `cava`。非 Linux 上会被忽略。
 
-macOS 专用：`Brewfile` 里的 cask，包括 Kitty、Tinycast、DeepSeek Harness、OrbStack、Zen。`g s` 进入 OrbStack 的 Yazi 键只在 macOS 生效。DeepSeek Harness 只同步 `profiles/desktop` 的界面和模型偏好；凭据、会话和缓存不进仓库。
+macOS 专用：`Brewfile` 里的 cask，包括 Kitty、Tinycast、Atoll、DeepSeek Harness、OrbStack、Zen。`g s` 进入 OrbStack 的 Yazi 键只在 macOS 生效。DeepSeek Harness 只同步 `profiles/desktop` 的界面和模型偏好；凭据、会话和缓存不进仓库。
+
+Tinycast、Atoll、IINA、Snapzy、BLEUnlock、Transmission、LocalSend 的偏好，以及鼠须管的三个 `*.custom.yaml`，以这台 Mac 为基准放在 `macos/`。应用脚本只在 Darwin 上把这些键合并进当前用户的设置，不覆盖剪贴板历史、窗口位置和本机设备号。Arch 不会安装这批文件。细节和重新导出的命令在 `macos/README.md`。
 
 不建议同步：`github-copilot`，它可能包含登录凭据或 token，仓库已明确忽略；同理，不要加入 `~/.config/gh/hosts.yml`、SSH 私钥、云服务凭据和缓存目录。
 
@@ -48,7 +51,7 @@ macOS 专用：`Brewfile` 里的 cask，包括 Kitty、Tinycast、DeepSeek Harne
 
 ## 包
 
-`Brewfile` 是 macOS 的安装清单。`run_onchange_before_install-packages.sh.tmpl` 在 Darwin 上执行 `brew bundle --no-upgrade`，缺的才装，不卸载已有的包。Arch 上同一批命令行工具走 `sudo pacman -S --needed`；`gh` 对应 `github-cli`，`sevenzip` 对应 `7zip`，另外补上 `kitty`。cask 不会装到 Arch。
+`Brewfile` 是 macOS 的安装清单。`run_onchange_before_install-packages.sh.tmpl` 在 Darwin 上执行 `brew bundle --no-upgrade`，缺的才装，不卸载已有的包。装完后，`run_onchange_after_darwin-app-prefs.sh.tmpl` 再写入上面的应用偏好。Arch 上同一批命令行工具走 `sudo pacman -S --needed`；`gh` 对应 `github-cli`，`sevenzip` 对应 `7zip`，另外补上 `kitty`。cask 和应用偏好都不会进 Arch。
 
 Yazi 的 `eza-preview`、`smart-enter`、`ouch` 和两个 Catppuccin flavor 随仓库分发。`ya pkg install` 在 macOS 上会因为 `yazi-rs/plugins` 里的符号链接路径过长而失败，所以安装脚本只检查这些文件在不在。改 `package.toml` 之后，在 Linux 上运行 `ya pkg install`，再把新的插件目录拷回仓库。Linux 上还需要 `eza` 和 `ouch`，这两项已经在包清单里。
 

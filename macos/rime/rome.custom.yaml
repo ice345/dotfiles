@@ -1,0 +1,5 @@
+patch:
+  "translator/enable_correction": true
+  # 在 rome 方案内追加简繁一键切换，不改动原有的 Ctrl+. 等快捷键
+  "key_binder/bindings/+":
+    - { when: always, accept: Control+Shift+F, toggle: traditionalization }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>flutter.ls_color</key>
+	<string>localsend</string>
+	<key>flutter.ls_https</key>
+	<true/>
+	<key>flutter.ls_port</key>
+	<integer>53317</integer>
+	<key>flutter.ls_quick_save</key>
+	<string>on</string>
+	<key>flutter.ls_send_mode</key>
+	<string>single</string>
+</dict>
+</plist>

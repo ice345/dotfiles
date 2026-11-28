@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BindPort</key>
+	<integer>50552</integer>
+	<key>DownloadLimit</key>
+	<integer>99999</integer>
+	<key>SpeedLimit</key>
+	<false/>
+	<key>UploadLimit</key>
+	<integer>500</integer>
+</dict>
+</plist>
